@@ -1,0 +1,8 @@
+**
+!Dockerfile_ml_service
+!services/
+!services/ml_service/
+!services/ml_service/*.py
+!services/ml_service/requirements.txt
+!services/models/
+!services/models/apartment_price.cbm

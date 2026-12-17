@@ -19,7 +19,7 @@ curl -fsS http://127.0.0.1:8000/predict \
   -d '{"user_id":1,"floor":5,"is_apartment":0,"kitchen_area":10,"living_area":32,"rooms":2,"total_area":54,"build_year":2005,"building_type_int":4,"latitude":55.75,"longitude":37.61,"ceiling_height":2.7,"flats_count":120,"floors_total":12,"has_elevator":1}'
 ```
 
-В ответ придёт JSON с `user_id` и оценкой в рублях в поле `prediction`. Поля площади кухни и жилой части принимают `null`, когда значения неизвестны. Для воспроизведения обучения из подготовленных CSV можно выполнить `python -m services.ml_service.train data`. Сервис использует готовый артефакт из репозитория.
+В ответ придёт JSON с `user_id` и оценкой в рублях в поле `prediction`. Поля площади кухни и жилой части принимают `null`, когда значения неизвестны. Сервис использует готовый артефакт из репозитория.
 
 ## Этап 2. Контейнеризация микросервиса
 

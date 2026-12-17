@@ -1,6 +1,13 @@
 # Запуск сервиса оценки квартир
 
-Команды выполняются из корня репозитория. Примеры используют стандартные порты из `services/.env`.
+Скачайте проект и откройте его папку в терминале.
+
+```bash
+git clone https://github.com/egorbialkovskii/mle-project-sprint-3-v001.git
+cd mle-project-sprint-3-v001
+```
+
+Для первого этапа нужен Python 3.10, для второго и третьего — Docker. Для третьего этапа также нужен Docker Compose.
 
 ## Этап 1. Написание FastAPI-микросервиса
 
@@ -29,6 +36,7 @@ curl -fsS http://127.0.0.1:8000/predict \
 docker image build -f Dockerfile_ml_service -t apartment-price:local .
 docker container run -d --name apartment-price --env-file services/.env \
   -p 127.0.0.1:8000:8000 apartment-price:local
+curl -fsS --retry 30 --retry-all-errors --retry-delay 1 http://127.0.0.1:8000/health
 ```
 
 Выполните запрос `curl` к `/predict` из этапа 1. После проверки остановите и удалите контейнер:
@@ -43,8 +51,9 @@ docker container rm apartment-price
 ```bash
 docker compose --env-file services/.env up -d --build
 docker compose --env-file services/.env ps
-curl -fsS http://127.0.0.1:8000/health
+curl -fsS --retry 30 --retry-all-errors --retry-delay 1 http://127.0.0.1:8000/health
 curl -fsS http://127.0.0.1:8000/metrics
+curl -fsS --retry 60 --retry-all-errors --retry-delay 1 http://127.0.0.1:3000/api/health
 ```
 
 - FastAPI и Swagger доступны на `http://127.0.0.1:8000/docs`.
